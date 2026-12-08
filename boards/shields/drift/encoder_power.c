@@ -19,6 +19,8 @@
 
 BUILD_ASSERT(IS_ENABLED(CONFIG_EC11_TRIGGER_GLOBAL_THREAD),
              "Encoder power management requires EC11's global workqueue trigger");
+BUILD_ASSERT(CONFIG_SENSOR_INIT_PRIORITY < 99,
+             "Encoder power management must initialize after the EC11 driver");
 
 static const struct device *const encoder = DEVICE_DT_GET(ENCODER_NODE);
 static const struct gpio_dt_spec encoder_pins[] = {
@@ -105,13 +107,12 @@ static int encoder_power_init(const struct device *dev) {
 }
 
 /*
- * Initialize after the POST_KERNEL EC11/GPIO devices: suspend before them,
+ * Initialize at the end of POST_KERNEL, after EC11/GPIO: suspend before them,
  * and restore after them. EC11 trigger work and ZMK's sleep work both run
  * on the system workqueue, so pin changes cannot race that trigger work.
  */
 PM_DEVICE_DEFINE(drift_encoder_power, encoder_power_action);
 DEVICE_DEFINE(drift_encoder_power, "drift_encoder_power", encoder_power_init,
-              PM_DEVICE_GET(drift_encoder_power), NULL, NULL, APPLICATION,
-              CONFIG_APPLICATION_INIT_PRIORITY, NULL);
+              PM_DEVICE_GET(drift_encoder_power), NULL, NULL, POST_KERNEL, 99, NULL);
 
 #endif /* DT_NODE_HAS_STATUS(ENCODER_NODE, okay) */

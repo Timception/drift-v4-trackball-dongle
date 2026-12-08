@@ -21,6 +21,7 @@ enum pm_device_action { PM_DEVICE_ACTION_SUSPEND, PM_DEVICE_ACTION_RESUME, OTHER
 #define ARRAY_SIZE(a) (sizeof(a)/sizeof((a)[0]))
 #define ARG_UNUSED(x) (void)(x)
 #define CONFIG_EC11_TRIGGER_GLOBAL_THREAD 1
+#define CONFIG_SENSOR_INIT_PRIORITY 90
 #define IS_ENABLED(x) (x)
 #define BUILD_ASSERT(x,m) _Static_assert(x,m)
 #define PM_DEVICE_DEFINE(n,f)
