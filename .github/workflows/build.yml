@@ -2,5 +2,11 @@ name: "Compile ZMK Firmware"
 on: [push, pull_request, workflow_dispatch]
 
 jobs:
+  encoder-power:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh tests/encoder-power/run.sh
+
   build:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
